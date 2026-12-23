@@ -1,0 +1,14 @@
+applications:
+- name: ava-ai-gateway
+  memory: 1G
+  disk_quota: 1G
+  stack: cflinuxfs5
+  buildpacks: [python_buildpack]
+  command: bash start.sh
+  env:
+    BACKEND_DOMAIN: ((domain))
+  routes:
+    - route: ((domain))/ava-ai-platform
+  timeout: 180
+  health-check-type: http
+  health-check-http-endpoint: /health

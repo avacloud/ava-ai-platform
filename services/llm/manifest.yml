@@ -1,0 +1,14 @@
+applications:
+- name: ava-ai-llm
+  memory: 8G
+  disk_quota: 6G
+  stack: cflinuxfs5
+  buildpacks: [python_buildpack]
+  command: bash proxy.sh
+  env:
+    SERVICE: llm
+  routes:
+    - route: ((domain))/ava-llm
+  timeout: 180
+  health-check-type: http
+  health-check-http-endpoint: /health
